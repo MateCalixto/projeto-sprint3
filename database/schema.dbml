@@ -1,0 +1,27 @@
+Table Candidato {
+  id_candidato INT [pk, increment]
+  nome_completo VARCHAR(100) [not null]
+  cpf VARCHAR(14) [unique, not null]
+  data_nascimento DATE [not null]
+  email VARCHAR(100) [not null]
+  telefone VARCHAR(15)
+  escolaridade VARCHAR(50) [not null]
+}
+
+Table Curso {
+  id_curso INT [pk, increment]
+  nome_curso VARCHAR(80) [not null]
+  descricao TEXT
+  carga_horaria INT [not null]
+}
+
+Table Inscricao {
+  id_inscricao INT [pk, increment]
+  fk_candidato INT [not null]
+  fk_curso INT [not null]
+  data_inscricao DATETIME [default: `CURRENT_TIMESTAMP`]
+  status VARCHAR(30) [default: 'Pendente']
+}
+
+Ref: Candidato.id_candidato < Inscricao.fk_candidato [delete: cascade]
+Ref: Curso.id_curso < Inscricao.fk_curso [delete: cascade]
