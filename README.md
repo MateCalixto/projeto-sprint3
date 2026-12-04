@@ -42,4 +42,4 @@ O formulário coleta CPF porque ele faz parte do esquema solicitado pelo grupo. 
 - Publicar o vídeo e incluir o link na entrega.
 - As quantidades da página Impacto são metas estimadas para o trabalho, não resultados medidos.
 - O endereço da faculdade está como referência acadêmica; não representa a sede da ONG.
-- As inscrições do site público ainda não gravam no banco. Para isso, falta hospedar a API PHP e o MySQL num serviço próprio. Não exponha o MySQL local à internet.`n
+- As inscrições do site público ainda não gravam no banco. Para isso, falta hospedar a API PHP e o MySQL num serviço próprio. Não exponha o MySQL local à internet.
