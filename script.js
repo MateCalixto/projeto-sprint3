@@ -122,7 +122,11 @@
       projeto.innerHTML = '<option value="">Indisponível no momento</option>';
       if (mensagem) {
         mensagem.hidden = false;
-        mensagem.textContent = erro.message + ' ' + mensagemAcessoPhp();
+        if (location.hostname.indexOf('github.io') >= 0) {
+          mensagem.textContent = 'O GitHub Pages mostra o site, mas não executa PHP nem acessa o MySQL. Para testar o cadastro, abra http://localhost/projeto-sprint3/inscricao.html pelo XAMPP.';
+        } else {
+          mensagem.textContent = erro.message + ' ' + mensagemAcessoPhp();
+        }
       }
     });
 
