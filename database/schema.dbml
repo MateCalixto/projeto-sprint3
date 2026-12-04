@@ -1,3 +1,4 @@
+// dados de cada pessoa que faz o pre-cadastro
 Table Candidato {
   id_candidato INT [pk, increment]
   nome_completo VARCHAR(100) [not null]
@@ -5,23 +6,31 @@ Table Candidato {
   data_nascimento DATE [not null]
   email VARCHAR(100) [not null]
   telefone VARCHAR(15)
+  perfil VARCHAR(100) [not null]
   escolaridade VARCHAR(50) [not null]
 }
 
+// frentes disponiveis no formulario
 Table Curso {
   id_curso INT [pk, increment]
   nome_curso VARCHAR(80) [not null]
   descricao TEXT
-  carga_horaria INT [not null]
+  carga_horaria INT
 }
 
+// cada envio liga a pessoa a uma frente escolhida
 Table Inscricao {
   id_inscricao INT [pk, increment]
   fk_candidato INT [not null]
   fk_curso INT [not null]
   data_inscricao DATETIME [default: `CURRENT_TIMESTAMP`]
   status VARCHAR(30) [default: 'Pendente']
+  nome_responsavel VARCHAR(100)
+  observacoes TEXT
+  consentimento_lgpd BOOLEAN [not null, default: false]
+  data_consentimento DATETIME
 }
 
+// aqui ficam as ligacoes entre as tabelas
 Ref: Candidato.id_candidato < Inscricao.fk_candidato [delete: cascade]
 Ref: Curso.id_curso < Inscricao.fk_curso [delete: cascade]
